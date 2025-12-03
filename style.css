@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #000000;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: #FFFFFF;
+    border: 3px solid #000000;
+    padding: 30px;
+    max-width: 1400px;
+    width: 100%;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #000000;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.player-info {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    font-size: 1.1rem;
+    color: #000000;
+}
+
+.player {
+    padding: 10px 20px;
+    border: 2px solid #000000;
+    background: #FFFFFF;
+}
+
+.player.active {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+#board-container {
+    display: flex;
+    justify-content: center;
+}
+
+.board {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 3px solid #000000;
+    padding: 20px;
+    position: relative;
+}
+
+.board-inner {
+    position: relative;
+}
+
+.grid-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.board-canvas {
+    display: block;
+    cursor: pointer;
+}
+
+.controls {
+    background: #FFFFFF;
+    border: 2px solid #000000;
+    padding: 20px;
+}
+
+h2 {
+    color: #000000;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    background: #FFFFFF;
+    color: #000000;
+    border: 2px solid #000000;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+button:hover {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.hint-display, .lesson-display, .mistake-display, .analysis-display {
+    background: #FFFFFF;
+    border: 2px solid #000000;
+    padding: 20px;
+    margin-top: 20px;
+    min-height: 150px;
+}
+
+.hint-display h3, .lesson-display h3, .mistake-display h3, .analysis-display h3 {
+    color: #000000;
+    margin-bottom: 10px;
+}
+
+.hint-display p, .lesson-display p, .mistake-display p, .analysis-display p {
+    color: #000000;
+    line-height: 1.5;
+}
+
+.hint-display ul, .lesson-display ul, .mistake-display ul, .analysis-display ul {
+    margin-left: 20px;
+    color: #000000;
+}
+
+.error {
+    color: #000000;
+    background: #FFFFFF;
+    border: 2px solid #000000;
+    padding: 10px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.success {
+    color: #FFFFFF;
+    background: #000000;
+    border: 2px solid #000000;
+    padding: 10px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+/* Go board specific styles */
+.stone {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.stone.black {
+    background: #000000;
+    border: 1px solid #000000;
+}
+
+.stone.white {
+    background: #FFFFFF;
+    border: 2px solid #000000;
+}
+
+.board-background {
+    fill: #FFFFFF;
+}
+
+.board-line {
+    stroke: #000000;
+    stroke-width: 1;
+}
+
+.star-point {
+    fill: #000000;
+}
+
+/* Make everything monochrome */
+img, svg {
+    filter: grayscale(100%);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #FFFFFF;
+    border: 1px solid #000000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #000000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #333333;
+}

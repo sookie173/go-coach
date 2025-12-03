@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Coach - Learn to Play Go</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Go Coach</h1>
+            <div class="game-info">
+                <div class="player-info">
+                    <span class="player black-player">Black: <span id="black-captures">0</span> captures</span>
+                    <span class="turn-indicator" id="turn-indicator">Black's turn</span>
+                    <span class="player white-player">White: <span id="white-captures">0</span> captures</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="board-container">
+                <canvas id="go-board" width="760" height="760"></canvas>
+            </div>
+
+            <div class="sidebar">
+                <div class="controls">
+                    <button id="new-game" class="btn btn-primary">New Game</button>
+                    <button id="pass" class="btn">Pass</button>
+                    <button id="undo" class="btn">Undo</button>
+                    <button id="get-hint" class="btn btn-hint">Get Hint</button>
+                </div>
+
+                <div class="coaching-panel">
+                    <h3>Coach's Advice</h3>
+                    <div id="hints-container" class="hints">
+                        <p>Welcome to Go Coach! Click on the board to place stones.</p>
+                        <p>Capture opponent stones by surrounding them completely.</p>
+                    </div>
+                </div>
+
+                <div class="tutorial-panel">
+                    <h3>Quick Tips</h3>
+                    <ul class="tips-list">
+                        <li><strong>Territory:</strong> Surround empty points to claim territory</li>
+                        <li><strong>Capture:</strong> Remove all liberties (empty adjacent points) from enemy stones</li>
+                        <li><strong>Ko Rule:</strong> You cannot immediately recapture a single stone</li>
+                        <li><strong>Life & Death:</strong> Groups need two "eyes" to live</li>
+                    </ul>
+                </div>
+
+                <div class="statistics">
+                    <h3>Game Stats</h3>
+                    <div id="game-stats">
+                        <p>Moves played: <span id="moves-count">0</span></p>
+                        <p>Territory estimate: <span id="territory">Even</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="advanced_game.js"></script>
+</body>
+</html>
